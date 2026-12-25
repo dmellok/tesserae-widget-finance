@@ -1,0 +1,55 @@
+{
+  "tesserae_compat": "1.x",
+  "name": "Finance, Mood",
+  "version": "0.1.0",
+  "kind": "widget",
+  "description": "Daily mentions and sentiment for up to four tickers, with the last 7 days (or more) as bars. Data from the AssetFeed API (needs an API key). One value per UTC day, so the figures can be a couple of days behind; the widget shows their date.",
+  "icon": "ph-chats-circle",
+  "supports": { "sizes": ["xs", "sm", "md", "lg"] },
+  "cell_options": [
+    {
+      "name": "class",
+      "type": "select",
+      "label": "Asset type",
+      "default": "stock",
+      "choices": [
+        { "value": "stock", "label": "Stock" },
+        { "value": "etf", "label": "ETF" },
+        { "value": "crypto", "label": "Crypto" },
+        { "value": "forex", "label": "Forex" },
+        { "value": "commodity", "label": "Commodity" }
+      ]
+    },
+    {
+      "name": "tickers",
+      "type": "string",
+      "label": "Tickers",
+      "default": "AAPL",
+      "help": "Up to four, separated by commas. Stocks and ETFs: AAPL, SPY. Crypto and commodities by name slug: bitcoin, gold. Forex: EUR-USD. The xs size shows the first one."
+    },
+    {
+      "name": "days",
+      "type": "select",
+      "label": "History",
+      "default": "7",
+      "choices": [
+        { "value": "7", "label": "7 days" },
+        { "value": "14", "label": "14 days" },
+        { "value": "30", "label": "30 days" },
+        { "value": "90", "label": "90 days" },
+        { "value": "180", "label": "180 days" },
+        { "value": "365", "label": "365 days" }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "name": "api_key",
+      "type": "string",
+      "label": "AssetFeed API key",
+      "secret": true
+    }
+  ],
+  "requires": ["network:api.assetfeed.com", "settings:plugin"],
+  "render": { "dither": "none", "needs_network": true }
+}
